@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Band silhouette -->
+    <path
+        android:fillColor="#00E5A3"
+        android:pathData="M54,22 L76,78 L54,66 L32,78 Z" />
+    <path
+        android:fillColor="#0A192F"
+        android:pathData="M54,36 L65,64 L54,58 L43,64 Z" />
+</vector>

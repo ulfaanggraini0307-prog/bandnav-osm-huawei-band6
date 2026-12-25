@@ -1,0 +1,9 @@
+-keepattributes *Annotation*
+-keep class org.osmdroid.** { *; }
+-dontwarn org.osmdroid.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-keep class com.bandnav.osm.nav.NavigationService { *; }
+-keep class com.bandnav.osm.nav.ExternalBridgeListenerService { *; }
+-keep class com.bandnav.osm.BandNavApp { *; }
+-keep class com.bandnav.osm.MainActivity { *; }

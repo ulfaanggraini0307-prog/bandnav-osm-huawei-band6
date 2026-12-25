@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandNav OSM</string>
+    <string name="bridge_service_label">BandNav OSM Bridge (Maps &amp; Panggilan)</string>
+    <string name="channel_nav_service">Status Navigasi (Layar Mati)</string>
+    <string name="channel_nav_service_desc">Menjaga GPS dan panduan suara tetap berjalan saat layar HP mati.</string>
+    <string name="channel_band_alert">Alert Huawei Band 6</string>
+    <string name="channel_band_alert_desc">Notifikasi belokan, off-route, kamera kecepatan, dan panggilan untuk dikirim Huawei Health ke Band 6.</string>
+</resources>
