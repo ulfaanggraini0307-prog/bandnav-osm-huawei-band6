@@ -289,22 +289,16 @@ fun Band6Screen(
             }
         }
 
-        // Optional Bridge (Google Maps/Waze/OsmAnd + VoIP Calls)
+        // Optional Bridge note (Universal APK omits BIND_NOTIFICATION_LISTENER_SERVICE for clean Play Protect installs)
         item {
-            SectionCard(title = "Bridge Eksternal & Panggilan (Opsional)") {
-                SettingSwitch(
-                    "Bridge Google Maps / Waze / OsmAnd",
-                    "Teruskan notifikasi belokan dari app lain ke Band 6",
-                    settings.bridgeExternalNav,
-                ) { onUpdateSettings { s -> s.copy(bridgeExternalNav = it) } }
-
-                SettingSwitch(
-                    "Notifikasi Panggilan VoIP ke Band 6",
-                    "WhatsApp, Telegram, Messenger, Zalo, Viber, LINE, Signal",
-                    settings.bridgeIncomingCalls,
-                ) { onUpdateSettings { s -> s.copy(bridgeIncomingCalls = it) } }
-
-                Spacer(Modifier.height(6.dp))
+            SectionCard(title = "Baterai & Latar Belakang") {
+                Text(
+                    "Edisi Universal v1.0.1 bebas izin NotificationListenerService agar tidak diblokir Google Play Protect saat di-install dari browser. Navigasi inti OpenStreetMap ke Huawei Band 6 tetap 100% penuh!",
+                    color = TextMuted,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                )
+                Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
                         onClick = {
@@ -320,12 +314,7 @@ fun Band6Screen(
                     OutlinedButton(
                         onClick = {
                             runCatching {
-                                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                                    data = Uri.parse("package:${context.packageName}")
-                                }
-                                context.startActivity(intent)
-                            }.onFailure {
-                                runCatching { context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) }
+                                context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                             }
                         },
                         shape = RoundedCornerShape(10.dp),
